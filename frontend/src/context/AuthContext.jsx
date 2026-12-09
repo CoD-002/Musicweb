@@ -7,13 +7,20 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
 
   async function handleLogin(email, password) {
-    const currentUser = await loginUser(email, password);
-    setUser(currentUser);
+    const data = await loginUser(email, password);
+    const profile = data?.user ?? data;
+    setUser({
+      ...profile,
+      name: profile.name || profile.userName || profile.email,
+    });
   }
 
   async function handleLogout() {
-    await logoutUser();
-    setUser(null);
+    try {
+      await logoutUser();
+    } finally {
+      setUser(null);
+    }
   }
 
   return (

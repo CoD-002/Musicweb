@@ -1,4 +1,5 @@
 const API_URL = "/api/auth";
+const TOKEN_KEY = "ms_token";
 
 export async function registerUser(userData) {
   const response = await fetch(`${API_URL}/register`, {
@@ -26,16 +27,27 @@ export async function loginUser(email, password) {
     throw new Error("Не удалось выполнить вход");
   }
 
-  return response.json();
+  const data = await response.json();
+  if (data?.token) {
+    localStorage.setItem(TOKEN_KEY, data.token);
+  }
+  return data;
 }
 
 export async function logoutUser() {
-  const response = await fetch(`${API_URL}/logout`, {
-    method: "POST",
-    credentials: "include",
-  });
+  const token = localStorage.getItem(TOKEN_KEY);
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-  if (!response.ok) {
-    throw new Error("Не удалось выполнить выход");
+  try {
+    const response = await fetch(`${API_URL}/logout`, {
+      method: "POST",
+      credentials: "include",
+      headers,
+    });
+    if (!response.ok && response.status !== 401) {
+      throw new Error("Не удалось выполнить выход");
+    }
+  } finally {
+    localStorage.removeItem(TOKEN_KEY);
   }
 }

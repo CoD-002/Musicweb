@@ -5,3 +5,4 @@
 **/dist/
 **/logs/
 docs_backup/
+.env

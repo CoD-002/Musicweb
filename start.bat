@@ -88,7 +88,7 @@ timeout /t 3 >nul
 
 REM Запуск клиента
 echo [5/5] Установка зависимостей и запуск клиента (React + Vite)...
-cd /d "%~dp0MusicStream.Client"
+cd /d "%~dp0frontend"
 if not exist "node_modules" (
     echo Установка npm-пакетов (первый запуск)...
     npm install
@@ -101,7 +101,7 @@ if not exist "node_modules" (
 
 echo.
 echo ========================================
-echo  Клиент запускается на http://localhost:5173
+echo  Клиент запускается на http://127.0.0.1:5175
 echo ========================================
 echo.
 
@@ -111,7 +111,7 @@ echo.
 echo Готово! Оба процесса запущены в отдельных окнах.
 echo.
 echo - API: http://localhost:5000 (Swagger: /swagger)
-echo - Клиент: http://localhost:5173
+echo - Клиент: http://127.0.0.1:5175
 echo.
 echo Администратор по умолчанию: [EMAIL_1] / Admin123!
 echo.

@@ -77,3 +77,13 @@ System.IO.IOException: Failed to bind to address http://127.0.0.1:5000: address 
 2026-12-09 17:12:59.828 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
 2026-12-09 17:13:03.326 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
 2026-12-09 17:13:07.066 +03:00 [INF] Зарегистрирован новый пользователь student_1796825586@example.com
+2026-12-09 23:03:36.251 +03:00 [INF] Схема PostgreSQL инициализирована
+2026-12-09 23:03:36.464 +03:00 [INF] Now listening on: http://localhost:5000
+2026-12-09 23:03:36.465 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-09 23:03:36.465 +03:00 [INF] Hosting environment: Development
+2026-12-09 23:03:36.466 +03:00 [INF] Content root path: C:\Users\002\Desktop\Musicweb\MusicStream.Api
+2026-12-09 23:03:39.973 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 23:03:39.982 +03:00 [INF] Start processing HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 23:03:40.011 +03:00 [INF] Sending HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 23:03:40.947 +03:00 [INF] Received HTTP response headers after 933.4731ms - 200
+2026-12-09 23:03:40.950 +03:00 [INF] End processing HTTP request after 970.5017ms - 200

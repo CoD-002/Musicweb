@@ -2,6 +2,7 @@
   margin: 0 0 18px;
   font-size: 1.75rem;
   font-weight: 800;
+  color: #0f172a;
 }
 
 .history-list {
@@ -14,14 +15,15 @@
 }
 
 .history-item {
-  background-color: #151b29;
-  border: 1px solid #242d42;
-  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .history-item__main {
@@ -33,10 +35,11 @@
 .history-item__title {
   font-weight: 700;
   font-size: 1rem;
+  color: #0f172a;
 }
 
 .history-item__artist {
-  color: #9aa5be;
+  color: #64748b;
   font-size: 0.88rem;
 }
 
@@ -44,10 +47,10 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  color: #cdd6eb;
+  color: #475569;
   font-size: 0.88rem;
 }
 
 .history-item__time {
-  color: #9aa5be;
+  color: #64748b;
 }

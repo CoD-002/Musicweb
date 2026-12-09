@@ -20,15 +20,15 @@ export default function UserInfo() {
         alignItems: "center",
         justifyContent: "space-between",
         gap: "12px",
-        maxWidth: "420px",
         padding: "12px 16px",
-        marginBottom: "16px",
-        borderRadius: "10px",
-        backgroundColor: "#161b26",
-        border: "1px solid #263044",
+        marginBottom: "18px",
+        borderRadius: "14px",
+        backgroundColor: "#ffffff",
+        border: "1px solid #e2e8f0",
+        boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
       }}
     >
-      <p id="user-info-text" style={{ margin: 0, color: "#e2e8f0", fontWeight: 500 }}>
+      <p id="user-info-text" style={{ margin: 0, color: "#0f172a", fontWeight: 600 }}>
         {user ? `Здравствуйте, ${user.name || user.email}!` : "Вы не вошли в систему"}
       </p>
       {user && (
@@ -39,9 +39,9 @@ export default function UserInfo() {
           style={{
             padding: "8px 16px",
             borderRadius: "8px",
-            border: "1px solid #475569",
-            backgroundColor: "#1e293b",
-            color: "#f8fafc",
+            border: "1px solid #cbd5e1",
+            backgroundColor: "#f8fafc",
+            color: "#334155",
             cursor: "pointer",
             fontWeight: 600,
           }}

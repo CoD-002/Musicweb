@@ -2,19 +2,22 @@
   margin: 0 0 18px;
   font-size: 1.75rem;
   font-weight: 800;
+  color: #0f172a;
 }
 
 .search-page__status {
   margin: 16px 0;
   padding: 16px 20px;
   border-radius: 12px;
-  background-color: #151b29;
-  border: 1px solid #242d42;
-  color: #cdd6eb;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
   font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .search-page__status--error {
-  border-color: #e05260;
-  color: #ff8a95;
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
 }

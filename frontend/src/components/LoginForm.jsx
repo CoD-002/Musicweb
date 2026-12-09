@@ -23,16 +23,17 @@ export default function LoginForm() {
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: "12px",
-        maxWidth: "420px",
-        padding: "20px",
-        marginBottom: "16px",
-        borderRadius: "10px",
-        backgroundColor: "#161b26",
-        border: "1px solid #263044",
+        gap: "14px",
+        maxWidth: "440px",
+        padding: "24px",
+        marginBottom: "18px",
+        borderRadius: "16px",
+        backgroundColor: "#ffffff",
+        border: "1px solid #e2e8f0",
+        boxShadow: "0 4px 16px rgba(15, 23, 42, 0.05)",
       }}
     >
-      <label style={{ display: "flex", flexDirection: "column", gap: "6px", color: "#cbd5e1", fontSize: "14px" }}>
+      <label style={{ display: "flex", flexDirection: "column", gap: "6px", color: "#334155", fontSize: "14px", fontWeight: 600 }}>
         Email
         <input
           id="login-email"
@@ -42,15 +43,15 @@ export default function LoginForm() {
           onChange={(event) => setEmail(event.target.value)}
           placeholder="student@example.com"
           style={{
-            padding: "10px 12px",
-            borderRadius: "8px",
-            border: "1px solid #334155",
-            backgroundColor: "#0f172a",
-            color: "#f8fafc",
+            padding: "10px 14px",
+            borderRadius: "10px",
+            border: "1px solid #cbd5e1",
+            backgroundColor: "#f8fafc",
+            color: "#0f172a",
           }}
         />
       </label>
-      <label style={{ display: "flex", flexDirection: "column", gap: "6px", color: "#cbd5e1", fontSize: "14px" }}>
+      <label style={{ display: "flex", flexDirection: "column", gap: "6px", color: "#334155", fontSize: "14px", fontWeight: 600 }}>
         Пароль
         <input
           id="login-password"
@@ -60,11 +61,11 @@ export default function LoginForm() {
           onChange={(event) => setPassword(event.target.value)}
           placeholder="Введите пароль"
           style={{
-            padding: "10px 12px",
-            borderRadius: "8px",
-            border: "1px solid #334155",
-            backgroundColor: "#0f172a",
-            color: "#f8fafc",
+            padding: "10px 14px",
+            borderRadius: "10px",
+            border: "1px solid #cbd5e1",
+            backgroundColor: "#f8fafc",
+            color: "#0f172a",
           }}
         />
       </label>
@@ -72,11 +73,11 @@ export default function LoginForm() {
         id="login-submit"
         type="submit"
         style={{
-          padding: "10px 16px",
-          borderRadius: "8px",
+          padding: "11px 18px",
+          borderRadius: "999px",
           border: "none",
-          backgroundColor: "#22c55e",
-          color: "#052e16",
+          backgroundColor: "#10b981",
+          color: "#ffffff",
           fontWeight: 700,
           cursor: "pointer",
         }}

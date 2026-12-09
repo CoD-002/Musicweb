@@ -1,7 +1,7 @@
 .site-header {
-  padding: 14px 24px;
-  background-color: #111622;
-  border-bottom: 1px solid #242d42;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .site-header__inner {
@@ -17,10 +17,11 @@
   margin: 0;
   font-size: 22px;
   font-weight: 800;
-  color: #1ed760;
+  color: #059669;
+  letter-spacing: -0.02em;
 }
 
 .site-header__subtitle {
-  font-size: 0.85rem;
-  color: #9aa5be;
+  font-size: 0.88rem;
+  color: #64748b;
 }

@@ -3,10 +3,11 @@
   flex-direction: column;
   gap: 16px;
   max-width: 460px;
-  padding: 24px;
-  border-radius: 14px;
-  background-color: #151b29;
-  border: 1px solid #242d42;
+  padding: 26px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
 .register-form__field {
@@ -18,55 +19,59 @@
 .register-form__label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #cdd6eb;
+  color: #334155;
 }
 
 .register-form__input {
   padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid #2c364f;
-  background-color: #0b0f17;
-  color: #f3f5f8;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #0f172a;
   font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .register-form__input:focus {
   outline: none;
-  border-color: #1ed760;
+  border-color: #10b981;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
 }
 
 .register-form__message {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.92rem;
   font-weight: 600;
 }
 
 .register-form__message--error {
-  background-color: rgba(224, 82, 96, 0.14);
-  border: 1px solid #e05260;
-  color: #ff8a95;
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
 }
 
 .register-form__message--success {
-  background-color: rgba(30, 215, 96, 0.14);
-  border: 1px solid #1ed760;
-  color: #6ff09d;
+  background-color: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
 }
 
 .register-form__submit {
   margin-top: 4px;
-  padding: 11px 18px;
+  padding: 12px 18px;
   border: none;
   border-radius: 999px;
-  background-color: #1ed760;
-  color: #07140c;
+  background-color: #10b981;
+  color: #ffffff;
   font-size: 0.96rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .register-form__submit:hover {
-  background-color: #25e56b;
+  background-color: #059669;
 }

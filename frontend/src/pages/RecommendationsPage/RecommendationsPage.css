@@ -2,10 +2,11 @@
   margin: 0 0 8px;
   font-size: 1.75rem;
   font-weight: 800;
+  color: #0f172a;
 }
 
 .recommendations-page__subtitle {
   margin: 0 0 22px;
-  color: #9aa5be;
+  color: #64748b;
   font-size: 0.96rem;
 }

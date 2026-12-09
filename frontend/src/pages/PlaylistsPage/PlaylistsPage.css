@@ -11,17 +11,23 @@
   margin: 0;
   font-size: 1.75rem;
   font-weight: 800;
+  color: #0f172a;
 }
 
 .playlists-page__create-btn {
-  background-color: #1ed760;
-  color: #07140c;
+  background-color: #10b981;
+  color: #ffffff;
   border: none;
   border-radius: 999px;
-  padding: 9px 18px;
+  padding: 10px 20px;
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.playlists-page__create-btn:hover {
+  background-color: #059669;
 }
 
 .playlists-grid {
@@ -31,21 +37,22 @@
 }
 
 .playlist-card {
-  background-color: #151b29;
-  border: 1px solid #242d42;
-  border-radius: 14px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .playlist-card__cover {
   width: 52px;
   height: 52px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #1ed760, #169c46);
-  color: #07140c;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,11 +64,12 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
+  color: #0f172a;
 }
 
 .playlist-card__desc {
   margin: 0;
-  color: #9aa5be;
+  color: #64748b;
   font-size: 0.9rem;
   line-height: 1.4;
 }
@@ -70,8 +78,8 @@
   display: flex;
   justify-content: space-between;
   margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid #242d42;
-  color: #cdd6eb;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
   font-size: 0.85rem;
 }

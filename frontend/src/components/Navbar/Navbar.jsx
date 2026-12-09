@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { to: "/recommendations", label: "Рекомендации" },
   { to: "/history", label: "История" },
   { to: "/register", label: "Регистрация" },
+  { to: "/user", label: "Вход" },
 ];
 
 export default function Navbar({ userName }) {

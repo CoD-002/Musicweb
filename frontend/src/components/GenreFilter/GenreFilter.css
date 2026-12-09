@@ -1,0 +1,23 @@
+.genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.genre-filter__chip {
+  background-color: #181f30;
+  color: #b5c0d8;
+  border: 1px solid #2b3550;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.genre-filter__chip--active {
+  background-color: rgba(30, 215, 96, 0.16);
+  color: #86efac;
+  border-color: #1ed760;
+}

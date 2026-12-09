@@ -1,0 +1,79 @@
+2026-12-09 12:22:00.941 +03:00 [INF] Схема PostgreSQL инициализирована
+2026-12-09 12:22:01.128 +03:00 [INF] Now listening on: http://localhost:5000
+2026-12-09 12:22:01.129 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-09 12:22:01.129 +03:00 [INF] Hosting environment: Development
+2026-12-09 12:22:01.129 +03:00 [INF] Content root path: C:\Users\002\Desktop\Musicweb\MusicStream.Api
+2026-12-09 12:24:01.904 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 12:24:01.914 +03:00 [INF] Start processing HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 12:24:01.921 +03:00 [INF] Sending HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 12:24:02.857 +03:00 [INF] Received HTTP response headers after 933.6189ms - 200
+2026-12-09 12:24:02.862 +03:00 [INF] End processing HTTP request after 950.114ms - 200
+2026-12-09 12:24:03.066 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 12:34:45.028 +03:00 [INF] Схема PostgreSQL инициализирована
+2026-12-09 12:34:45.159 +03:00 [INF] Now listening on: http://localhost:5000
+2026-12-09 12:34:45.160 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-09 12:34:45.160 +03:00 [INF] Hosting environment: Development
+2026-12-09 12:34:45.160 +03:00 [INF] Content root path: C:\Users\002\Desktop\Musicweb\MusicStream.Api
+2026-12-09 12:34:58.545 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 12:34:58.553 +03:00 [INF] Start processing HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 12:34:58.558 +03:00 [INF] Sending HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 12:34:59.357 +03:00 [INF] Received HTTP response headers after 797.5697ms - 200
+2026-12-09 12:34:59.361 +03:00 [INF] End processing HTTP request after 810.3996ms - 200
+2026-12-09 12:34:59.590 +03:00 [INF] Поиск треков: query=zzzzzznotfound99999, genre=null, artist=null
+2026-12-09 12:34:59.590 +03:00 [INF] Start processing HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=zzzzzznotfound99999
+2026-12-09 12:34:59.590 +03:00 [INF] Sending HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=zzzzzznotfound99999
+2026-12-09 12:34:59.901 +03:00 [INF] Received HTTP response headers after 311.3975ms - 200
+2026-12-09 12:34:59.902 +03:00 [INF] End processing HTTP request after 311.7602ms - 200
+2026-12-09 12:35:42.724 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 12:36:15.339 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 12:36:15.344 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 12:37:16.086 +03:00 [INF] Поиск треков: query=zzzzzznotfound99999, genre=null, artist=null
+2026-12-09 12:37:21.140 +03:00 [INF] Поиск треков: query=zzzzzznotfound99999, genre=null, artist=null
+2026-12-09 12:37:21.143 +03:00 [INF] Поиск треков: query=zzzzzznotfound99999, genre=null, artist=null
+2026-12-09 12:38:48.901 +03:00 [INF] Схема PostgreSQL инициализирована
+2026-12-09 12:38:49.053 +03:00 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:5000: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Обычно разрешается только одно использование адреса сокета (протокол/сетевой адрес/порт).
+ ---> System.Net.Sockets.SocketException (10048): Обычно разрешается только одно использование адреса сокета (протокол/сетевой адрес/порт).
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-12-09 12:47:39.831 +03:00 [INF] Схема PostgreSQL инициализирована
+2026-12-09 12:47:39.946 +03:00 [INF] Now listening on: http://localhost:5000
+2026-12-09 12:47:39.947 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-09 12:47:39.947 +03:00 [INF] Hosting environment: Development
+2026-12-09 12:47:39.947 +03:00 [INF] Content root path: C:\Users\002\Desktop\Musicweb\MusicStream.Api
+2026-12-09 12:48:38.136 +03:00 [INF] Зарегистрирован новый пользователь student_1796809716406@example.com
+2026-12-09 17:12:50.694 +03:00 [INF] Схема PostgreSQL инициализирована
+2026-12-09 17:12:50.998 +03:00 [INF] Now listening on: http://localhost:5000
+2026-12-09 17:12:51.000 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-09 17:12:51.000 +03:00 [INF] Hosting environment: Development
+2026-12-09 17:12:51.001 +03:00 [INF] Content root path: C:\Users\002\Desktop\Musicweb\MusicStream.Api
+2026-12-09 17:12:52.937 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 17:12:52.944 +03:00 [INF] Start processing HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 17:12:52.950 +03:00 [INF] Sending HTTP request GET https://api.jamendo.com/v3.0/tracks/?client_id=4b18f62f&format=json&limit=30&include=musicinfo&audioformat=mp32&namesearch=rock
+2026-12-09 17:12:54.491 +03:00 [INF] Received HTTP response headers after 1538.5973ms - 200
+2026-12-09 17:12:54.494 +03:00 [INF] End processing HTTP request after 1551.903ms - 200
+2026-12-09 17:12:55.137 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 17:12:59.828 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 17:13:03.326 +03:00 [INF] Поиск треков: query=rock, genre=null, artist=null
+2026-12-09 17:13:07.066 +03:00 [INF] Зарегистрирован новый пользователь student_1796825586@example.com

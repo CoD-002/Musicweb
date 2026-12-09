@@ -1,0 +1,26 @@
+.site-header {
+  padding: 14px 24px;
+  background-color: #111622;
+  border-bottom: 1px solid #242d42;
+}
+
+.site-header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-header__logo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1ed760;
+}
+
+.site-header__subtitle {
+  font-size: 0.85rem;
+  color: #9aa5be;
+}

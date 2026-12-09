@@ -1,0 +1,39 @@
+.not-found-page {
+  background-color: #151b29;
+  border: 1px solid #242d42;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  max-width: 520px;
+  margin: 32px auto;
+}
+
+.not-found-page__code {
+  margin: 0 0 8px;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1ed760;
+}
+
+.not-found-page__title {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.not-found-page__text {
+  margin: 0 0 24px;
+  color: #9aa5be;
+  font-size: 0.95rem;
+}
+
+.not-found-page__link {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background-color: #1ed760;
+  color: #07140c;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}

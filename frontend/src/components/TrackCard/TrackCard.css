@@ -1,0 +1,127 @@
+.track-card {
+  background-color: #151b29;
+  border: 1px solid #242d42;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.track-card--playing {
+  border-color: #1ed760;
+  box-shadow: 0 0 0 1px #1ed760;
+}
+
+.track-card__cover {
+  position: relative;
+  height: 150px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1d263b, #2c3858);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-card__note {
+  font-size: 2.6rem;
+  color: #6b7a99;
+}
+
+.track-card__duration {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background-color: rgba(8, 10, 16, 0.8);
+  color: #f3f5f8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.track-card__status {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  background-color: rgba(8, 10, 16, 0.85);
+  color: #1ed760;
+  border: 1px solid #1ed760;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.track-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.track-card__artist {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #9aa5be;
+}
+
+.track-card__genre {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #c7d2fe;
+  background-color: rgba(99, 102, 241, 0.2);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.track-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.track-card__btn {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.track-card__btn--play {
+  border: none;
+  background-color: #1ed760;
+  color: #07140c;
+}
+
+.track-card__btn--like {
+  border: 1px solid #2e3954;
+  background-color: #1f273a;
+  color: #f3f5f8;
+}
+
+.track-card__btn--liked {
+  border: 1px solid #ff4d79;
+  background-color: rgba(255, 77, 121, 0.16);
+  color: #ff7a9c;
+}
+
+.track-card__select {
+  flex: 1;
+  min-width: 120px;
+  background-color: #1f273a;
+  color: #f3f5f8;
+  border: 1px solid #2e3954;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}

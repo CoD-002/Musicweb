@@ -1,0 +1,11 @@
+.recommendations-page__title {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.recommendations-page__subtitle {
+  margin: 0 0 22px;
+  color: #9aa5be;
+  font-size: 0.96rem;
+}

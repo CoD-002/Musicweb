@@ -5,15 +5,17 @@ export default function LoginForm() {
   const { handleLogin } = useContext(AuthContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
 
     try {
-      await handleLogin(email, password);
+      await handleLogin(email.trim(), password);
       setPassword("");
     } catch {
-      // При неуспешном входе сохраняем значения полей.
+      setError("Неверный email или пароль");
     }
   }
 
@@ -41,7 +43,7 @@ export default function LoginForm() {
           value={email}
           required
           onChange={(event) => setEmail(event.target.value)}
-          placeholder="student@example.com"
+          placeholder="admin@musicstream.local"
           style={{
             padding: "10px 14px",
             borderRadius: "10px",
@@ -69,6 +71,24 @@ export default function LoginForm() {
           }}
         />
       </label>
+      {error && (
+        <p
+          id="login-error"
+          role="alert"
+          style={{
+            margin: 0,
+            padding: "10px 12px",
+            borderRadius: "10px",
+            backgroundColor: "#fef2f2",
+            border: "1px solid #fca5a5",
+            color: "#b91c1c",
+            fontSize: "0.9rem",
+            fontWeight: 600,
+          }}
+        >
+          {error}
+        </p>
+      )}
       <button
         id="login-submit"
         type="submit"

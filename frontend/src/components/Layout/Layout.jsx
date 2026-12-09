@@ -8,7 +8,7 @@ export default function Layout() {
   return (
     <>
       <Header />
-      <Navbar userName="listener (User)" />
+      <Navbar />
       <main className="page-content">
         <Outlet />
       </main>

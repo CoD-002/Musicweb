@@ -1,51 +1,49 @@
+import { apiFetch, TOKEN_KEY } from "./client.js";
+
 const API_URL = "/api/auth";
-const TOKEN_KEY = "ms_token";
 
 export async function registerUser(userData) {
-  const response = await fetch(`${API_URL}/register`, {
+  const data = await apiFetch(`${API_URL}/register`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(userData),
   });
-
-  if (!response.ok) {
-    throw new Error(`Ошибка регистрации: ${response.status}`);
-  }
+  return data;
 }
 
 export async function loginUser(email, password) {
-  const response = await fetch(`${API_URL}/login`, {
+  const data = await apiFetch(`${API_URL}/login`, {
     method: "POST",
     credentials: "include",
-    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
   });
 
-  if (!response.ok) {
-    throw new Error("Не удалось выполнить вход");
-  }
-
-  const data = await response.json();
   if (data?.token) {
     localStorage.setItem(TOKEN_KEY, data.token);
   }
   return data;
 }
 
-export async function logoutUser() {
-  const token = localStorage.getItem(TOKEN_KEY);
-  const headers = token ? { Authorization: `Bearer ${token}` } : {};
-
+export async function getMe() {
+  if (!localStorage.getItem(TOKEN_KEY)) {
+    return null;
+  }
   try {
-    const response = await fetch(`${API_URL}/logout`, {
+    return await apiFetch(`${API_URL}/me`);
+  } catch {
+    localStorage.removeItem(TOKEN_KEY);
+    return null;
+  }
+}
+
+export async function logoutUser() {
+  try {
+    await apiFetch(`${API_URL}/logout`, {
       method: "POST",
       credentials: "include",
-      headers,
     });
-    if (!response.ok && response.status !== 401) {
-      throw new Error("Не удалось выполнить выход");
+  } catch (err) {
+    if (err.status !== 401) {
+      throw err;
     }
   } finally {
     localStorage.removeItem(TOKEN_KEY);

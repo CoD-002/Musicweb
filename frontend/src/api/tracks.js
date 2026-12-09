@@ -1,28 +1,39 @@
-function formatDuration(seconds) {
-  if (typeof seconds !== "number" || Number.isNaN(seconds)) {
-    return seconds ?? "0:00";
-  }
-  const mins = Math.floor(seconds / 60);
-  const secs = Math.floor(seconds % 60);
-  return `${mins}:${secs.toString().padStart(2, "0")}`;
+import { apiFetch, formatDuration } from "./client.js";
+
+function mapTrack(track) {
+  return {
+    ...track,
+    durationSeconds: typeof track.duration === "number" ? track.duration : 0,
+    duration: formatDuration(track.duration),
+  };
 }
 
-export async function getTracks(query = "rock") {
+export async function getTracks(queryOrParams = "rock") {
   const params = new URLSearchParams();
-  if (query) {
-    params.set("q", query);
+
+  if (typeof queryOrParams === "string") {
+    if (queryOrParams.trim()) {
+      params.set("q", queryOrParams.trim());
+    }
+  } else if (queryOrParams && typeof queryOrParams === "object") {
+    if (queryOrParams.q?.trim()) params.set("q", queryOrParams.q.trim());
+    if (queryOrParams.genre?.trim()) params.set("genre", queryOrParams.genre.trim());
+    if (queryOrParams.artist?.trim()) params.set("artist", queryOrParams.artist.trim());
   }
 
-  const response = await fetch(`/api/tracks/search?${params.toString()}`);
+  const data = await apiFetch(`/api/tracks/search?${params.toString()}`);
+  return (data || []).map(mapTrack);
+}
 
-  if (!response.ok) {
-    throw new Error(`Ошибка загрузки треков: ${response.status}`);
-  }
+export async function likeTrack(trackId) {
+  return apiFetch(`/api/tracks/${trackId}/like`, { method: "POST" });
+}
 
-  const data = await response.json();
+export async function unlikeTrack(trackId) {
+  return apiFetch(`/api/tracks/${trackId}/like`, { method: "DELETE" });
+}
 
-  return data.map((track) => ({
-    ...track,
-    duration: formatDuration(track.duration),
-  }));
+export async function getRecommendations() {
+  const data = await apiFetch("/api/tracks/recommendations");
+  return (data || []).map(mapTrack);
 }

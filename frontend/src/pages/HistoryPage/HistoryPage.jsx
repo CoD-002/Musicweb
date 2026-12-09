@@ -1,30 +1,87 @@
+import { useContext, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext";
+import { PlayerContext } from "../../context/PlayerContext";
+import { getHistory } from "../../api/history";
 import "./HistoryPage.css";
 
-const HISTORY_ITEMS = [
-  { id: 1, title: "Electric Horizon", artist: "Neon Echo", genre: "Rock", playedAt: "Сегодня, 09:20", duration: "3:35" },
-  { id: 2, title: "Velvet Coffee", artist: "Blue Quartet", genre: "Jazz", playedAt: "Сегодня, 08:54", duration: "4:02" },
-  { id: 3, title: "City Lights", artist: "Urban Beat", genre: "Pop", playedAt: "Вчера, 21:15", duration: "3:05" },
-  { id: 4, title: "Neon Pulse", artist: "Synthwave Lab", genre: "Electronic", playedAt: "Вчера, 19:40", duration: "3:30" },
-];
-
 export default function HistoryPage() {
+  const { user } = useContext(AuthContext);
+  const { playTrack } = useContext(PlayerContext);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!user) {
+      setItems([]);
+      return;
+    }
+    async function load() {
+      setLoading(true);
+      setError("");
+      try {
+        setItems(await getHistory());
+      } catch (err) {
+        setError(err.message || "Не удалось загрузить историю");
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+  }, [user]);
+
+  if (!user) {
+    return (
+      <section className="history-page">
+        <h1 className="history-page__title">История прослушиваний</h1>
+        <p className="search-page__status">
+          Чтобы видеть историю прослушиваний,{" "}
+          <Link to="/user" style={{ color: "#059669", fontWeight: 700 }}>войдите в аккаунт</Link>.
+        </p>
+      </section>
+    );
+  }
+
   return (
     <section className="history-page">
       <h1 className="history-page__title">История прослушиваний</h1>
-      <ul className="history-list">
-        {HISTORY_ITEMS.map((item) => (
-          <li key={item.id} className="history-item">
-            <div className="history-item__main">
-              <span className="history-item__title">{item.title}</span>
-              <span className="history-item__artist">{item.artist} · {item.genre}</span>
-            </div>
-            <div className="history-item__meta">
-              <span className="history-item__time">{item.playedAt}</span>
-              <span className="history-item__duration">{item.duration}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
+
+      {loading && <p className="search-page__status">Загрузка истории...</p>}
+      {!loading && error && <p className="search-page__status search-page__status--error">{error}</p>}
+      {!loading && !error && items.length === 0 && (
+        <p className="search-page__status">Вы ещё не слушали треки. Нажмите «▶ Слушать» на любом треке!</p>
+      )}
+      {!loading && !error && items.length > 0 && (
+        <ul className="history-list">
+          {items.map((item) => (
+            <li key={item.id} className="history-item">
+              <div className="history-item__main">
+                <span className="history-item__title">{item.track?.title || "Трек"}</span>
+                <span className="history-item__artist">
+                  {item.track?.artist} · {item.track?.genre}
+                </span>
+              </div>
+              <div className="history-item__meta">
+                <span className="history-item__time">
+                  {new Date(item.listenedAt).toLocaleString("ru-RU")}
+                </span>
+                <span>{item.isFullPlay ? "Дослушан" : "Запущен"}</span>
+                <span>{item.track?.duration}</span>
+                {item.track && (
+                  <button
+                    type="button"
+                    className="track-card__btn track-card__btn--play"
+                    onClick={() => playTrack(item.track)}
+                  >
+                    ▶ Слушать
+                  </button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

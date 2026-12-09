@@ -12,12 +12,7 @@ export default function Layout() {
       <main className="page-content">
         <Outlet />
       </main>
-      <AudioPlayer
-        title="Electric Horizon"
-        artist="Neon Echo"
-        genre="Rock"
-        duration="3:35"
-      />
+      <AudioPlayer />
     </>
   );
 }
